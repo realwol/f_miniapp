@@ -109,7 +109,7 @@ export class AuthUI {
     wxBtn.setPosition(0, -170);
 
     this.hintLabel = UIBuilder.createOutlinedLabel(
-      formRoot, '未注册手机号验证通过后将自动创建账号', af.hint, ov.hint, ov.titleOutline, 560,
+      formRoot, '未注册手机号验证后将自动创建；测试验证码可用 123', af.hint, ov.hint, ov.titleOutline, 560,
     );
     UIBuilder.applyAuthFont(this.hintLabel, af.hint);
     this.hintLabel.node.setPosition(0, -235);
@@ -197,7 +197,7 @@ export class AuthUI {
     const phoneErr = this.validatePhone(phone);
     if (phoneErr) { this.setError(phoneErr); return; }
     if (!code) { this.setError('请填写短信验证码'); return; }
-    if (!/^\d{4,6}$/.test(code)) { this.setError('验证码应为4-6位数字'); return; }
+    if (!/^\d{3,6}$/.test(code)) { this.setError('验证码应为3-6位数字'); return; }
 
     this.setError('');
     this.setLoading(true);

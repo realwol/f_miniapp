@@ -89,6 +89,10 @@ export class MainController extends Component {
         return;
       }
     }
+    if (GameStore.requiresCustomization()) {
+      director.loadScene('Boot');
+      return;
+    }
     this.shell?.updateResources();
   }
 

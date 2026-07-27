@@ -18,6 +18,7 @@ export interface User {
 export interface Character {
   id: number;
   name: string;
+  appearance?: import('./CharacterAppearance').CharacterAppearance;
   level: number;
   exp: number;
   stage: string;
@@ -288,7 +289,7 @@ export class ApiService {
 
   /** 手机号 + 验证码登录（未注册自动创建账号） */
   static loginWithSms(phone: string, code: string) {
-    return this.post<{ user: User; token: string }>('/auth/login', { phone, code }).then((r) => {
+    return this.post<{ user: User; token: string; needs_customization?: boolean }>('/auth/login', { phone, code }).then((r) => {
       this.saveToken(r.token);
       this.savePhone(phone);
       return r;
@@ -307,6 +308,16 @@ export class ApiService {
 
   // ── 角色 ──
   static characters() { return this.get<{ characters: Character[] }>('/characters'); }
+  static customizeCharacter(data: {
+    name?: string;
+    gender?: string;
+    hairstyle?: string;
+    personality?: string;
+    face?: string;
+    height?: string;
+  }) {
+    return this.post<{ character: Character; needs_customization: boolean }>('/characters/customize', data);
+  }
   static care(characterId: number, action_type: string, item_id?: number) {
     return this.post<any>(`/characters/${characterId}/care`, { action_type, item_id });
   }

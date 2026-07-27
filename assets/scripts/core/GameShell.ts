@@ -1,6 +1,7 @@
 import { Node, Label } from 'cc';
 import { GameStore } from './GameStore';
 import { UIBuilder } from './UIBuilder';
+import { appearanceAvatarText } from './CharacterAppearance';
 
 /** 持久游戏外壳 — 顶栏资源 + 底部导航 */
 export class GameShell {
@@ -54,8 +55,7 @@ export class GameShell {
     if (this.refs.coins) this.refs.coins.string = `🪙 ${u.coins}`;
     if (this.refs.gems) this.refs.gems.string = `💎 ${u.gems}`;
     if (this.refs.avatar && c) {
-      const em = { baby: '🍼', child: '🌱', teen: '🌸', adult: '👑' }[c.stage] || '🌸';
-      this.refs.avatar.string = em;
+      this.refs.avatar.string = appearanceAvatarText(c.appearance, c.stage).split('\n')[0] || '🌸';
     }
   };
 

@@ -2,7 +2,8 @@ import { Node, Label, Color, tween, Vec3 } from 'cc';
 import { BasePanel } from './BasePanel';
 import { GameStore } from '../core/GameStore';
 import { UIBuilder } from '../core/UIBuilder';
-import { Theme, STAGE_EMOJI, STAGE_LABEL } from '../core/UITheme';
+import { Theme, STAGE_LABEL } from '../core/UITheme';
+import { appearanceAvatarText, appearanceSummary } from '../core/CharacterAppearance';
 import { ApiService } from '../core/ApiService';
 
 /** 首页 — 奇迹暖暖风主界面 */
@@ -62,9 +63,9 @@ export class HubPanel extends BasePanel {
       return;
     }
 
-    this.spotlight.avatar.string = STAGE_EMOJI[c.stage] || '🌸';
+    this.spotlight.avatar.string = appearanceAvatarText(c.appearance, c.stage);
     this.spotlight.name.string = c.name;
-    this.spotlight.stage.string = STAGE_LABEL[c.stage] || GameStore.stageLabel(c.stage);
+    this.spotlight.stage.string = appearanceSummary(c.appearance) || STAGE_LABEL[c.stage] || GameStore.stageLabel(c.stage);
 
     const pct = (v: number) => Math.min(100, Math.max(0, v));
     UIBuilder.setStatBar(this.spotlight.mood, pct(c.mood), Theme.primary);

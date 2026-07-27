@@ -10,6 +10,8 @@ import { Theme } from '../core/UITheme';
 
 import { AuthUI, AuthFormResult } from './AuthUI';
 
+import { CustomizeUI } from './CustomizeUI';
+
 import { loginWithWechat } from '../core/WechatAuth';
 
 
@@ -25,6 +27,8 @@ export class BootController extends Component {
   private uiRoot!: Node;
 
   private authUI: AuthUI | null = null;
+
+  private customizeUI: CustomizeUI | null = null;
 
   private loadingNode: Node | null = null;
 
@@ -44,7 +48,11 @@ export class BootController extends Component {
 
     this.authUI = new AuthUI(this.uiRoot, (mode, data) => this.handleAuth(mode, data));
 
+    this.customizeUI = new CustomizeUI(this.uiRoot, () => this.afterCustomization());
+
     this.authUI.node.setSiblingIndex(100);
+
+    this.customizeUI.node.setSiblingIndex(150);
 
     this.buildLoadingOverlay();
 
@@ -112,6 +120,16 @@ export class BootController extends Component {
 
       this.authUI?.hide();
 
+      if (GameStore.requiresCustomization()) {
+
+        this.hideLoading();
+
+        this.showCustomize();
+
+        return true;
+
+      }
+
       await this.enterMain('欢迎回来 ✨');
 
       return true;
@@ -158,6 +176,16 @@ export class BootController extends Component {
 
       this.authUI?.hide();
 
+      if (GameStore.requiresCustomization()) {
+
+        this.hideLoading();
+
+        this.showCustomize();
+
+        return;
+
+      }
+
       await this.enterMain(mode === 'wechat' ? '微信登录成功 ✨' : '登录成功 ✨');
 
     } catch (e) {
@@ -167,6 +195,30 @@ export class BootController extends Component {
       throw e;
 
     }
+
+  }
+
+
+
+  private showCustomize() {
+
+    this.customizeUI?.show();
+
+  }
+
+
+
+  private async afterCustomization() {
+
+    this.showLoading('形象创建完成...');
+
+    await GameStore.refreshAll();
+
+    await ApiService.mapEnter().catch(() => null);
+
+    this.customizeUI?.hide();
+
+    await this.enterMain('欢迎来到花语心途 ✨');
 
   }
 

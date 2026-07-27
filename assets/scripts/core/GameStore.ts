@@ -1,6 +1,7 @@
 import { EventTarget } from 'cc';
 
 import { ApiService, Character, User } from './ApiService';
+import { needsCustomization } from './CharacterAppearance';
 
 
 
@@ -15,6 +16,8 @@ export class GameStore {
   static character: Character | null = null;
 
   static dailyStatus: any = null;
+
+  static needsCharacterSetup = false;
 
   static mapState: any = null;
 
@@ -48,7 +51,11 @@ export class GameStore {
 
     await this.refreshAll();
 
-    await ApiService.mapEnter().catch(() => null);
+    if (!this.requiresCustomization()) {
+
+      await ApiService.mapEnter().catch(() => null);
+
+    }
 
   }
 
@@ -64,7 +71,17 @@ export class GameStore {
 
     this.dailyStatus = data.daily_status;
 
+    this.needsCharacterSetup = data.needs_customization ?? needsCustomization(this.character?.appearance);
+
     this.emit('refresh');
+
+  }
+
+
+
+  static requiresCustomization(): boolean {
+
+    return this.needsCharacterSetup || !this.character || needsCustomization(this.character.appearance);
 
   }
 
@@ -89,6 +106,7 @@ export class GameStore {
     this.character = null;
 
     this.dailyStatus = null;
+    this.needsCharacterSetup = false;
 
     this.mapState = null;
 
