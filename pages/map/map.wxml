@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="map-header card">
+    <text class="map-name">🗺️ {{map.name}}</text>
+    <text class="map-desc">{{map.description}}</text>
+    <view class="pos-info">位置 ({{state.pos_x}}, {{state.pos_y}}) · 探索 {{state.explore_count}} 次</view>
+    <view class="zone-tag" wx:if="{{currentZone}}">当前区域: {{currentZone.name}}</view>
+  </view>
+
+  <view class="map-visual card">
+    <view class="map-canvas" style="width:100%;height:500rpx;position:relative;background:linear-gradient(180deg,#E8F5E9,#FFF5F7);border-radius:16rpx;overflow:hidden;">
+      <view class="player-dot" style="left:{{dotX}}%;top:{{dotY}}%;">🌸</view>
+      <view class="event-marker" wx:for="{{pendingEvents}}" wx:key="id"
+            style="left:{{item.dotX}}%;top:{{item.dotY}}%;"
+            bindtap="goEvent" data-id="{{item.id}}">✨</view>
+      <view class="zone-label" wx:for="{{zones}}" wx:key="id"
+            style="left:{{item.labelX}}%;top:{{item.labelY}}%;font-size:20rpx;color:#999;">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">🎮 探索控制</view>
+    <view class="move-grid">
+      <button class="move-btn" bindtap="move" data-dx="0" data-dy="-80">↑</button>
+      <view class="move-row">
+        <button class="move-btn" bindtap="move" data-dx="-80" data-dy="0">←</button>
+        <button class="move-btn explore-btn" bindtap="explore">探索!</button>
+        <button class="move-btn" bindtap="move" data-dx="80" data-dy="0">→</button>
+      </view>
+      <button class="move-btn" bindtap="move" data-dx="0" data-dy="80">↓</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{lastEvent}}">
+    <view class="card-title">⚡ 最新事件</view>
+    <text>{{lastEvent.event_snapshot.name}} ({{typeLabels[lastEvent.event_snapshot.event_type]}})</text>
+    <button class="btn-primary" style="margin-top:16rpx;" bindtap="goEvent" data-id="{{lastEvent.id}}">前往处理</button>
+  </view>
+
+  <view class="nav-mini">
+    <button class="btn-outline" size="mini" bindtap="goHome">返回大厅</button>
+    <button class="btn-outline" size="mini" bindtap="goSkills">技能进度</button>
+  </view>
+</view>

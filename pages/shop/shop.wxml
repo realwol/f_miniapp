@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="tabs">
+    <text class="tab {{tab==='all'?'active':''}}" bindtap="setTab" data-tab="all">全部</text>
+    <text class="tab {{tab===item?'active':''}}" wx:for="{{types}}" wx:key="*this" bindtap="setTab" data-tab="{{item}}">{{typeLabels[item]}}</text>
+  </view>
+  <view class="card item" wx:for="{{items}}" wx:key="id">
+    <view class="item-row">
+      <text class="item-name">{{item.name}}</text>
+      <text class="tag">{{item.rarity}}</text>
+    </view>
+    <text class="item-desc">{{item.description}}</text>
+    <view class="flex-row">
+      <text class="coins">🪙 {{item.price_coins}} 💎 {{item.price_gems}}</text>
+      <button class="btn-primary" size="mini" bindtap="buy" data-id="{{item.id}}">购买</button>
+    </view>
+  </view>
+</view>

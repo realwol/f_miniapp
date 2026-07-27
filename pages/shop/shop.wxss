@@ -1,0 +1,6 @@
+.tabs { display: flex; gap: 16rpx; margin-bottom: 24rpx; flex-wrap: wrap; }
+.tab { padding: 8rpx 24rpx; border-radius: 20rpx; background: #fff; font-size: 24rpx; }
+.tab.active { background: #FF69B4; color: #fff; }
+.item-name { font-size: 30rpx; font-weight: bold; }
+.item-desc { font-size: 24rpx; color: #999; display: block; margin: 8rpx 0 16rpx; }
+.item-row { display: flex; align-items: center; gap: 12rpx; }

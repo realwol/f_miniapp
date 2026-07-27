@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/map/map",
+    "pages/index/index",
+    "pages/map-event/map-event",
+    "pages/skill-detail/skill-detail",
+    "pages/care/care",
+    "pages/story/story",
+    "pages/story-detail/story-detail",
+    "pages/shop/shop",
+    "pages/learning/learning",
+    "pages/learning-detail/learning-detail",
+    "pages/room/room",
+    "pages/achievements/achievements",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFB6C1",
+    "navigationBarTitleText": "小仙女养成",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5F7",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

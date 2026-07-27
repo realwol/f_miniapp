@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card profile-head">
+    <text class="avatar">🌸</text>
+    <text class="name">{{user.nickname}}</text>
+    <text class="level">Lv.{{user.user_level}} · 经验 {{user.total_exp}}/{{user.exp_to_next_level}}</text>
+    <view class="stat-bar"><view class="stat-fill" style="width:{{expPercent}}%"></view></view>
+  </view>
+  <view class="card wallet-card">
+    <view class="card-title">💰 钱包</view>
+    <view class="grid-2">
+      <view class="wallet-item"><text class="coins">🪙 {{wallet.coins}}</text><text>金币</text></view>
+      <view class="wallet-item"><text class="gems">💎 {{wallet.gems}}</text><text>钻石</text></view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title">📊 最近金币记录</view>
+    <view class="log" wx:for="{{wallet.recent_coins}}" wx:key="id">
+      <text>{{item.description || item.source}}</text>
+      <text class="{{item.amount>0?'coins':'gems'}}">{{item.amount>0?'+':''}}{{item.amount}}</text>
+    </view>
+    <view class="empty-tip" wx:if="{{!wallet.recent_coins.length}}">暂无记录</view>
+  </view>
+  <view class="card">
+    <view class="card-title">✨ 最近经验记录</view>
+    <view class="log" wx:for="{{wallet.recent_exp}}" wx:key="id">
+      <text>{{item.description || item.source}}</text>
+      <text class="exp">+{{item.amount}}</text>
+    </view>
+  </view>
+  <button class="btn-outline" bindtap="goHome" style="margin-top:24rpx">返回首页</button>
+</view>

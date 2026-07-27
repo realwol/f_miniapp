@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="card room-preview">
+    <view class="card-title">🏠 {{room.room_name}}</view>
+    <view class="room-stats">
+      <text>舒适度 {{room.comfort}}</text>
+      <text>美观度 {{room.beauty}}</text>
+    </view>
+    <view class="room-visual">
+      <text class="room-emoji">🛋️🪴💡🛏️</text>
+      <text class="room-hint">壁纸: {{room.wallpaper}} | 地板: {{room.floor_style}}</text>
+    </view>
+    <view class="placed" wx:for="{{placedItems}}" wx:key="index">
+      <text>{{item.slot}}: {{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">🛍️ 装饰商店</view>
+    <view class="shop-item" wx:for="{{shopItems}}" wx:key="id">
+      <text class="item-icon">{{item.icon_url}}</text>
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-price">🪙{{item.price_coins}} 💎{{item.price_gems}}</text>
+      </view>
+      <button class="btn-outline buy-btn" size="mini" bindtap="buy" data-id="{{item.id}}">购买</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{owned.length}}">
+    <view class="card-title">📦 已拥有</view>
+    <view class="owned-item" wx:for="{{owned}}" wx:key="id">
+      <text>{{item.decoration.icon_url}} {{item.decoration.name}} x{{item.quantity}}</text>
+      <button class="btn-primary" size="mini" bindtap="place" data-id="{{item.decoration.id}}" data-slot="{{item.decoration.slot_type}}">放置</button>
+    </view>
+  </view>
+</view>

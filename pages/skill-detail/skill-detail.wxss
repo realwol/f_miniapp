@@ -1,0 +1,10 @@
+.skill-head { display: flex; align-items: center; gap: 16rpx; padding-left: 24rpx; }
+.skill-icon { font-size: 56rpx; }
+.skill-name { font-size: 34rpx; font-weight: bold; color: #FF69B4; display: block; }
+.skill-level { font-size: 24rpx; color: #999; }
+.milestone { padding: 16rpx 0; border-bottom: 1rpx solid #FFE4EC; opacity: 0.6; }
+.milestone.unlocked { opacity: 1; }
+.ms-desc { display: block; font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.course-row { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid #FFE4EC; }
+.course-meta { display: block; font-size: 22rpx; color: #999; }
+.recent-item { display: block; font-size: 24rpx; color: #666; padding: 4rpx 0; }

@@ -1,0 +1,4 @@
+.char-info .name { font-size: 32rpx; font-weight: bold; color: #FF69B4; display: block; margin-bottom: 20rpx; }
+.action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20rpx; }
+.action-btn { background: #FFF0F5; border-radius: 20rpx; padding: 32rpx; text-align: center; font-size: 26rpx; }
+.action-icon { font-size: 48rpx; display: block; margin-bottom: 8rpx; }

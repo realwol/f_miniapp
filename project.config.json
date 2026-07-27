@@ -1,0 +1,27 @@
+{
+  "description": "花语心途 - Cocos Creator 女性向Q萌养成小游戏",
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "pages" },
+      { "type": "file", "value": "app.js" },
+      { "type": "file", "value": "app.json" },
+      { "type": "file", "value": "app.wxss" }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "compileHotReLoad": true
+  },
+  "compileType": "game",
+  "libVersion": "3.3.4",
+  "appid": "touristappid",
+  "projectname": "huayuxintu-cocos",
+  "condition": {},
+  "cloudfunctionTemplateRoot": "",
+  "watchOptions": {
+    "ignore": ["assets/**", "settings/**"]
+  }
+}

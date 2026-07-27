@@ -1,0 +1,7 @@
+.profile-head { text-align: center; }
+.avatar { font-size: 100rpx; display: block; }
+.name { font-size: 36rpx; font-weight: bold; color: #FF69B4; display: block; margin: 12rpx 0; }
+.level { font-size: 24rpx; color: #999; display: block; margin-bottom: 16rpx; }
+.wallet-item { text-align: center; padding: 24rpx; background: #FFF0F5; border-radius: 16rpx; }
+.wallet-item text:last-child { font-size: 22rpx; color: #999; display: block; margin-top: 8rpx; }
+.log { display: flex; justify-content: space-between; padding: 12rpx 0; border-bottom: 1rpx solid #FFE4EC; font-size: 24rpx; }

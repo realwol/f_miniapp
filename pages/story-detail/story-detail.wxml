@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card" wx:if="{{episode}}">
+    <view class="card-title">{{episode.title}}</view>
+    <text class="content">{{episode.content}}</text>
+    <view class="dialogue" wx:for="{{episode.dialogues}}" wx:key="index">
+      <text class="speaker">{{speakerMap[item.speaker] || item.speaker}}：</text>
+      <text>{{item.text}}</text>
+    </view>
+    <view class="rewards" wx:if="{{started}}">
+      <text>奖励: 🪙{{episode.coins_reward}} ✨{{episode.exp_reward}} 💕{{episode.affection_reward}}</text>
+    </view>
+    <button class="btn-primary" wx:if="{{!started}}" bindtap="start">开始剧情</button>
+    <button class="btn-primary" wx:if="{{started}}" bindtap="complete">完成剧情</button>
+  </view>
+</view>

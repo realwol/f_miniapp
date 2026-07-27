@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card chapter" wx:for="{{chapters}}" wx:key="id">
+    <view class="chapter-head">
+      <text class="chapter-title">{{item.title}}</text>
+      <text class="tag" wx:if="{{!item.unlocked}}">🔒 Lv.{{item.unlock_level}}</text>
+      <text class="tag" wx:else>已解锁</text>
+    </view>
+    <text class="desc">{{item.description}}</text>
+    <view class="episode" wx:for="{{item.episodes}}" wx:for-item="ep" wx:key="id"
+          bindtap="openEpisode" data-id="{{ep.id}}" data-unlocked="{{ep.unlocked}}">
+      <text>{{ep.title}}</text>
+      <text class="ep-status">{{ep.progress.status === 'completed' ? '✅' : ep.unlocked ? '▶' : '🔒'}}</text>
+    </view>
+  </view>
+</view>

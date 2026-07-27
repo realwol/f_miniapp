@@ -1,0 +1,49 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header card">
+    <view class="flex-row">
+      <view>
+        <text class="nickname">{{user.nickname || '小仙女'}}</text>
+        <view class="level-tag">Lv.{{user.user_level || 1}}</view>
+      </view>
+      <view class="wallet">
+        <text class="coins">🪙 {{user.coins || 0}}</text>
+        <text class="gems"> 💎 {{user.gems || 0}}</text>
+      </view>
+    </view>
+    <view class="exp-row" wx:if="{{user}}">
+      <text class="exp">经验 {{user.total_exp}}/{{user.exp_to_next_level}}</text>
+      <view class="stat-bar"><view class="stat-fill" style="width:{{expPercent}}%"></view></view>
+    </view>
+  </view>
+
+  <view class="character-card card" wx:if="{{character}}">
+    <view class="char-avatar">🌸</view>
+    <text class="char-name">{{character.name}}</text>
+    <text class="char-stage tag">{{stageText}}</text>
+    <view class="stats">
+      <view class="stat-item" wx:for="{{statList}}" wx:key="key">
+        <text>{{item.label}} {{item.value}}</text>
+        <view class="stat-bar"><view class="stat-fill" style="width:{{item.percent}}%"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!checkedIn}}">
+    <view class="card-title">📅 每日签到</view>
+    <text>连续签到 {{dailyStatus.login_streak || 0}} 天</text>
+    <button class="btn-primary checkin-btn" bindtap="checkIn">签到领取 {{dailyStatus.today_reward.coins}} 金币</button>
+  </view>
+
+  <view class="nav-grid">
+    <view class="nav-item" wx:for="{{navItems}}" wx:key="path" bindtap="goPage" data-path="{{item.path}}">
+      <text class="nav-icon">{{item.icon}}</text>
+      <text class="nav-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{achievementStats}}">
+    <view class="card-title">🏆 成就进度</view>
+    <text>已解锁 {{achievementStats.unlocked}}/{{achievementStats.total}} ({{achievementStats.progress_percent}}%)</text>
+  </view>
+</view>

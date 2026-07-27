@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card category" wx:for="{{categories}}" wx:key="id">
+    <view class="cat-head" style="border-color:{{item.theme_color}}">
+      <text class="cat-icon">{{item.icon_url}}</text>
+      <view>
+        <text class="cat-name">{{item.name}}</text>
+        <text class="cat-skill">技能 Lv.{{item.skill_level}} ({{item.skill_points}}/{{item.exp_to_next_level}})</text>
+      </view>
+    </view>
+    <text class="cat-desc">{{item.description}}</text>
+    <view class="course" wx:for="{{item.courses}}" wx:for-item="course" wx:key="id">
+      <view class="course-left" bindtap="openCourse" data-id="{{course.id}}" data-unlocked="{{course.unlocked}}">
+        <text class="course-title">{{course.title}}</text>
+        <text class="course-meta">{{course.duration_minutes}}分钟 · +{{course.reward_exp}}经验</text>
+      </view>
+      <view class="course-actions">
+        <text bindtap="openCourse" data-id="{{course.id}}" data-unlocked="{{course.unlocked}}">{{course.progress.status === 'completed' ? '✅' : course.unlocked ? '▶' : '🔒'}}</text>
+        <text class="skill-link" catchtap="goSkill" data-id="{{item.id}}">技能详情</text>
+      </view>
+    </view>
+  </view>
+</view>

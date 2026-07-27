@@ -1,0 +1,16 @@
+# Cocos Creator generated
+/library/
+/temp/
+/local/
+/build/
+/native/
+
+# Editor profiles (machine-specific)
+/profiles/v2/packages/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

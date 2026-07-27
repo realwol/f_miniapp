@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>花语心途 - 预览</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #ffe6f0 0%, #fff5f7 100%);
+      min-height: 100vh; color: #555;
+      display: flex; justify-content: center;
+    }
+    #phone {
+      width: 100%; max-width: 420px; min-height: 100vh;
+      background: linear-gradient(180deg, #ffe6f0, #fff5f7);
+      position: relative; overflow: hidden;
+    }
+    .header {
+      padding: 16px 20px; text-align: center;
+      background: rgba(255,255,255,0.6); backdrop-filter: blur(8px);
+    }
+    .header h1 { font-size: 22px; color: #ff69b4; }
+    .header .sub { font-size: 12px; color: #999; margin-top: 4px; }
+    .status-bar {
+      margin: 12px 16px; padding: 14px; border-radius: 16px;
+      background: #fff; box-shadow: 0 4px 20px rgba(255,105,180,0.12);
+      font-size: 13px; line-height: 1.8;
+    }
+    .char-card {
+      margin: 0 16px 12px; padding: 16px; border-radius: 16px;
+      background: #fff; box-shadow: 0 4px 16px rgba(255,105,180,0.1);
+      text-align: center;
+    }
+    .char-avatar { font-size: 56px; }
+    .char-name { font-size: 18px; color: #ff69b4; font-weight: bold; margin: 8px 0; }
+    .stat-bar { height: 8px; background: #ffe4ec; border-radius: 4px; margin: 6px 0; overflow: hidden; }
+    .stat-fill { height: 100%; background: linear-gradient(90deg, #ffb6c1, #ff69b4); border-radius: 4px; transition: width 0.3s; }
+    .nav-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      padding: 12px 16px;
+    }
+    .nav-item {
+      background: #fff; border-radius: 14px; padding: 14px 6px;
+      text-align: center; cursor: pointer; border: none;
+      box-shadow: 0 2px 12px rgba(255,105,180,0.08);
+      transition: transform 0.15s;
+    }
+    .nav-item:active { transform: scale(0.95); }
+    .nav-icon { font-size: 28px; display: block; margin-bottom: 4px; }
+    .nav-label { font-size: 11px; color: #666; }
+    .panel {
+      display: none; position: absolute; inset: 0; z-index: 10;
+      background: linear-gradient(180deg, #ffe6f0, #fff5f7);
+      overflow-y: auto; padding-bottom: 80px;
+    }
+    .panel.active { display: block; }
+    .panel-head {
+      display: flex; align-items: center; padding: 14px 16px; gap: 12px;
+      background: rgba(255,255,255,0.7); position: sticky; top: 0; z-index: 1;
+    }
+    .back-btn {
+      background: #fff; border: 2px solid #ffb6c1; color: #ff69b4;
+      border-radius: 20px; padding: 6px 14px; cursor: pointer; font-size: 13px;
+    }
+    .panel-title { font-size: 18px; color: #ff69b4; font-weight: bold; }
+    .panel-body { padding: 16px; }
+    .card {
+      background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(255,105,180,0.1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4); color: #fff;
+      border: none; border-radius: 24px; padding: 12px 24px;
+      font-size: 14px; cursor: pointer; width: 100%; margin-top: 8px;
+    }
+    .btn-outline {
+      background: #fff; color: #ff69b4; border: 2px solid #ffb6c1;
+      border-radius: 24px; padding: 10px 20px; font-size: 13px; cursor: pointer;
+    }
+    .action-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .action-btn {
+      background: #fff0f5; border: none; border-radius: 14px;
+      padding: 16px; cursor: pointer; font-size: 13px;
+    }
+    .action-btn .icon { font-size: 32px; display: block; margin-bottom: 6px; }
+    .map-canvas {
+      height: 260px; border-radius: 16px; position: relative;
+      background: linear-gradient(180deg, #e8f5e9, #fff0f5);
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .player-dot {
+      position: absolute; font-size: 32px;
+      transform: translate(-50%,-50%); transition: all 0.3s;
+    }
+    .move-grid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .move-row { display: flex; gap: 10px; align-items: center; }
+    .move-btn {
+      width: 50px; height: 44px; border-radius: 12px; border: none;
+      background: #fff0f5; font-size: 18px; cursor: pointer;
+    }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; background: #fff0f5; border-radius: 12px; margin-bottom: 8px;
+      cursor: pointer; font-size: 13px;
+    }
+    #toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.75); color: #fff; padding: 10px 20px;
+      border-radius: 20px; font-size: 13px; display: none; z-index: 999;
+    }
+    #loading {
+      position: fixed; inset: 0; background: #fff5f7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 1000;
+    }
+    .checkin-bar { padding: 0 16px 12px; }
+  </style>
+</head>
+<body>
+<div id="loading">
+  <div style="font-size:48px">🌸</div>
+  <h2 style="color:#ff69b4;margin:12px 0">花语心途</h2>
+  <p id="loadMsg" style="color:#999;font-size:14px">正在连接服务器...</p>
+</div>
+
+<div id="phone">
+  <div id="hub">
+    <div class="header">
+      <h1>🌸 花语心途</h1>
+      <div class="sub">在幻境里，养一朵属于自己的光</div>
+    </div>
+    <div class="status-bar" id="statusBar">加载中...</div>
+    <div class="char-card" id="charCard"></div>
+    <div class="checkin-bar">
+      <button class="btn-primary" id="checkInBtn">📅 每日签到</button>
+    </div>
+    <div class="nav-grid" id="navGrid"></div>
+  </div>
+
+  <div class="panel" id="panel-map">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">🗺️ 幻境地图</span></div>
+    <div class="panel-body">
+      <div class="map-canvas" id="mapCanvas"><div class="player-dot" id="playerDot">🌸</div></div>
+      <div class="card" id="mapInfo">位置加载中...</div>
+      <div class="move-grid">
+        <button class="move-btn" onclick="move(0,-80)">↑</button>
+        <div class="move-row">
+          <button class="move-btn" onclick="move(-80,0)">←</button>
+          <button class="btn-primary" style="width:auto;padding:12px 28px" onclick="explore()">✨ 探索</button>
+          <button class="move-btn" onclick="move(80,0)">→</button>
+        </div>
+        <button class="move-btn" onclick="move(0,80)">↓</button>
+      </div>
+      <div class="card" id="eventResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-care">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">💝 养成互动</span></div>
+    <div class="panel-body">
+      <div class="card" id="careStats"></div>
+      <div class="action-grid" id="careActions"></div>
+      <div class="card" id="careResult" style="margin-top:12px;color:#999;font-size:13px">选择互动方式~</div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-story">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">📖 主线剧情</span></div>
+    <div class="panel-body" id="storyList"></div>
+  </div>
+
+  <div class="panel" id="panel-learning">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">🎓 学习进阶</span></div>
+    <div class="panel-body" id="learningList"></div>
+  </div>
+
+  <div class="panel" id="panel-shop">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">🛍️ 精品商店</span></div>
+    <div class="panel-body" id="shopList"></div>
+  </div>
+
+  <div class="panel" id="panel-achievements">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">🏆 成就殿堂</span></div>
+    <div class="panel-body" id="achList"></div>
+  </div>
+
+  <div class="panel" id="panel-profile">
+    <div class="panel-head"><button class="back-btn" onclick="showHub()">← 返回</button><span class="panel-title">👤 我的资料</span></div>
+    <div class="panel-body" id="profileBody"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const API = 'http://127.0.0.1:3000/api/v1';
+let token = localStorage.getItem('hyxt_token') || '';
+let user = null, character = null, mapData = null, mapState = null;
+
+const NAV = [
+  {icon:'🗺️',label:'幻境地图',panel:'map'},{icon:'💝',label:'养成',panel:'care'},
+  {icon:'📖',label:'剧情',panel:'story'},{icon:'🎓',label:'学习',panel:'learning'},
+  {icon:'🛍️',label:'商店',panel:'shop'},{icon:'🏆',label:'成就',panel:'achievements'},
+  {icon:'👤',label:'我的',panel:'profile'}
+];
+
+let authRetried = false;
+
+async function api(method, path, data) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (token) opts.headers['Authorization'] = 'Bearer ' + token;
+  if (data && method !== 'GET') opts.body = JSON.stringify(data);
+  const url = method === 'GET' && data ? API + path + '?' + new URLSearchParams(data) : API + path;
+  const res = await fetch(url, opts);
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    if (authRetried) throw new Error('登录已失效，请刷新页面');
+    authRetried = true;
+    await login();
+    return api(method, path, data);
+  }
+  if (!res.ok) throw new Error(body.error || '请求失败');
+  authRetried = false;
+  return body;
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+async function login() {
+  const res = await fetch(API + '/auth/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: 'demo_user', nickname: '小仙女' })
+  });
+  const r = await res.json().catch(() => ({}));
+  if (!res.ok || !r.token) throw new Error(r.error || '登录失败');
+  token = r.token;
+  localStorage.setItem('hyxt_token', token);
+  if (r.user) user = r.user;
+  return r;
+}
+
+async function refresh() {
+  const data = await api('GET', '/auth/me');
+  user = data.user; character = data.character;
+  renderHub();
+}
+
+function renderHub() {
+  if (!user) return;
+  document.getElementById('statusBar').innerHTML =
+    `🪙 <b>${user.coins}</b>  💎 <b>${user.gems}</b>  ⭐ Lv.${user.user_level}<br>经验 ${user.total_exp}/${user.exp_to_next_level}`;
+  if (character) {
+    document.getElementById('charCard').innerHTML = `
+      <div class="char-avatar">🌸</div>
+      <div class="char-name">${character.name} Lv.${character.level}</div>
+      <div style="font-size:13px;color:#999;margin-bottom:8px">心情${character.mood} 体力${character.energy} 好感${character.affection}</div>
+      ${['mood','energy','affection'].map(s => `<div style="font-size:11px">${
+        {mood:'心情',energy:'体力',affection:'好感'}[s]} ${character[s]}
+        <div class="stat-bar"><div class="stat-fill" style="width:${Math.min(character[s],100)}%"></div></div></div>`).join('')}`;
+  }
+}
+
+document.getElementById('navGrid').innerHTML = NAV.map(n =>
+  `<button class="nav-item" onclick="openPanel('${n.panel}')"><span class="nav-icon">${n.icon}</span><span class="nav-label">${n.label}</span></button>`
+).join('');
+
+document.getElementById('checkInBtn').onclick = async () => {
+  try { const r = await api('POST', '/daily/check_in'); toast(`签到成功 +${r.reward.coins} 金币`); await refresh(); }
+  catch(e) { toast(e.message); }
+};
+
+function showHub() { document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); }
+function openPanel(name) {
+  showHub(); document.getElementById('panel-' + name).classList.add('active');
+  ({ map: initMap, care: initCare, story: initStory, learning: initLearning,
+     shop: initShop, achievements: initAch, profile: initProfile })[name]?.();
+}
+
+async function initMap() {
+  try {
+    const r = await api('POST', '/map/enter');
+    mapData = r.map; mapState = r.state; updateMapUI();
+  } catch(e) { toast(e.message); }
+}
+function updateMapUI() {
+  const dot = document.getElementById('playerDot');
+  dot.style.left = (mapState.pos_x / mapData.width * 100) + '%';
+  dot.style.top = (mapState.pos_y / mapData.height * 100) + '%';
+  const zone = (mapData.zones || r => r).find?.((z) =>
+    mapState.pos_x >= z.x_min && mapState.pos_x <= z.x_max && mapState.pos_y >= z.y_min && mapState.pos_y <= z.y_max
+  ) || (mapData.zones || []).find(z =>
+    mapState.pos_x >= z.x_min && mapState.pos_x <= z.x_max && mapState.pos_y >= z.y_min && mapState.pos_y <= z.y_max);
+  document.getElementById('mapInfo').innerHTML =
+    `<b>${mapData.name}</b><br>📍 (${mapState.pos_x}, ${mapState.pos_y}) 探索${mapState.explore_count}次<br>${zone ? '🌿 '+zone.name : ''}`;
+}
+async function move(dx, dy) {
+  try {
+    const r = await api('POST', '/map/move', { map_id: mapData.id, pos_x: mapState.pos_x+dx, pos_y: mapState.pos_y+dy });
+    mapState = r.state; updateMapUI();
+  } catch(e) { toast(e.message); }
+}
+async function explore() {
+  try {
+    const r = await api('POST', '/map/explore', { map_id: mapData.id });
+    mapState = r.state; updateMapUI();
+    const el = document.getElementById('eventResult');
+    el.style.display = 'block';
+    el.innerHTML = `<b>⚡ ${r.template.name}</b><br>${r.template.description || ''}<br>
+      <button class="btn-primary" onclick="doEvent(${r.event.id})">前往事件</button>`;
+    toast('发现事件: ' + r.template.name);
+  } catch(e) { toast(e.message); }
+}
+async function doEvent(id) {
+  try {
+    await api('POST', `/map/events/${id}/start`);
+    const r = await api('POST', `/map/events/${id}/complete`, { outcome: 'success' });
+    toast(`完成! 🪙${r.rewards?.coins||0} ✨${r.rewards?.exp||0}`);
+    await refresh(); document.getElementById('eventResult').style.display='none';
+  } catch(e) { toast(e.message); }
+}
+
+function initCare() {
+  if (!character) return;
+  document.getElementById('careStats').innerHTML =
+    `<b>${character.name}</b> Lv.${character.level}<br>心情${character.mood} 体力${character.energy} 魅力${character.charm}`;
+  const actions = [{t:'feed',i:'🍰',l:'喂食'},{t:'play',i:'🎮',l:'玩耍'},{t:'dress',i:'👗',l:'换装'},{t:'talk',i:'💬',l:'聊天'},{t:'rest',i:'😴',l:'休息'}];
+  document.getElementById('careActions').innerHTML = actions.map(a =>
+    `<button class="action-btn" onclick="doCare('${a.t}')"><span class="icon">${a.i}</span>${a.l}</button>`
+  ).join('');
+}
+async function doCare(type) {
+  try {
+    const r = await api('POST', `/characters/${character.id}/care`, { action_type: type });
+    document.getElementById('careResult').textContent = '✨ ' + Object.entries(r.changes||{}).map(([k,v])=>`${k}+${v}`).join(' ');
+    await refresh(); initCare(); toast('互动成功');
+  } catch(e) { toast(e.message); }
+}
+
+async function initStory() {
+  const r = await api('GET', '/story/chapters');
+  document.getElementById('storyList').innerHTML = (r.chapters||[]).map(ch =>
+    `<div class="card"><b>📚 ${ch.title}</b>${(ch.episodes||[]).map(ep =>
+      `<div class="list-item" onclick="doStory(${ep.id},${ep.unlocked})">
+        ${ep.progress?.status==='completed'?'✅':ep.unlocked?'▶':'🔒'} ${ep.title}
+      </div>`).join('')}</div>`
+  ).join('');
+}
+async function doStory(id, unlocked) {
+  if (!unlocked) return toast('剧情未解锁');
+  try {
+    await api('POST', `/story/episodes/${id}/start`);
+    const r = await api('POST', `/story/episodes/${id}/complete`);
+    toast(`剧情完成! +${r.rewards?.coins||0} 金币`); await refresh(); initStory();
+  } catch(e) { toast(e.message); }
+}
+
+async function initLearning() {
+  const r = await api('GET', '/learning/categories');
+  document.getElementById('learningList').innerHTML = (r.categories||[]).map(cat =>
+    `<div class="card"><b>${cat.icon_url} ${cat.name}</b> Lv.${cat.skill_level}
+      ${(cat.courses||[]).map(c => `<div class="list-item">
+        ${c.progress?.status==='completed'?'✅':c.unlocked?'▶':'🔒'} ${c.title}
+        ${c.unlocked && c.progress?.status!=='completed' ? `<button class="btn-outline" style="padding:4px 10px" onclick="doLearn(${c.id})">学习</button>`:''}
+      </div>`).join('')}</div>`
+  ).join('');
+}
+async function doLearn(id) {
+  try {
+    await api('POST', `/learning/courses/${id}/start`);
+    const r = await api('POST', `/learning/courses/${id}/complete`);
+    toast(`完成! +${r.rewards?.exp||0} 经验`); await refresh(); initLearning();
+  } catch(e) { toast(e.message); }
+}
+
+async function initShop() {
+  const r = await api('GET', '/shop/items');
+  document.getElementById('shopList').innerHTML = (r.items||[]).map(item =>
+    `<div class="list-item"><span>${item.name} 🪙${item.price_coins}</span>
+      <button class="btn-outline" style="padding:4px 12px" onclick="buyItem(${item.id})">购买</button></div>`
+  ).join('');
+}
+async function buyItem(id) {
+  try { await api('POST', '/shop/purchase', { item_id: id }); toast('购买成功'); await refresh(); }
+  catch(e) { toast(e.message); }
+}
+
+async function initAch() {
+  const r = await api('GET', '/achievements');
+  document.getElementById('achList').innerHTML =
+    `<div class="card">已解锁 ${r.stats?.unlocked}/${r.stats?.total}</div>` +
+    (r.achievements||[]).map(a => `<div class="list-item">${a.unlocked?'✅':'🔒'} ${a.icon_url} ${a.title}<br><small>${a.description}</small></div>`).join('');
+}
+
+async function initProfile() {
+  const w = await api('GET', '/economy/wallet');
+  document.getElementById('profileBody').innerHTML = `
+    <div class="card"><b>🌸 ${user.nickname}</b><br>⭐ Lv.${user.user_level}<br>🪙 ${user.coins} 💎 ${user.gems}</div>
+    <div class="card"><b>最近金币记录</b><br>${(w.recent_coins||[]).slice(0,5).map(t=>`${t.description||t.source}: ${t.amount>0?'+':''}${t.amount}`).join('<br>')||'暂无'}</div>`;
+}
+
+async function boot() {
+  const loadMsg = document.getElementById('loadMsg');
+  try {
+    loadMsg.textContent = '正在登录...';
+    await login();
+    loadMsg.textContent = '正在加载游戏数据...';
+    await refresh();
+    document.getElementById('loading').style.display = 'none';
+  } catch (e) {
+    loadMsg.innerHTML =
+      `连接失败: ${e.message}<br><small style="color:#bbb">请确认后端已启动: ${API.replace('/api/v1', '')}</small><br>` +
+      `<button class="btn-primary" style="width:auto;margin-top:12px;padding:10px 24px" onclick="localStorage.removeItem('hyxt_token');location.reload()">重新连接</button>`;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

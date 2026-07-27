@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card skill-head" style="border-left:8rpx solid {{category.theme_color}}">
+    <text class="skill-icon">{{category.icon_url}}</text>
+    <view>
+      <text class="skill-name">{{category.name}}</text>
+      <text class="skill-level">Lv.{{skill.level}} · {{skill.skill_points}}/{{skill.exp_to_next_level}} 技能点</text>
+    </view>
+    <view class="stat-bar" style="margin-top:16rpx;"><view class="stat-fill" style="width:{{skillPercent}}%"></view></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">📊 养成进度</view>
+    <text>已完成 {{progress.completed_courses}}/{{progress.total_courses}} 课程 ({{progress.percent}}%)</text>
+    <view class="stat-bar" style="margin-top:12rpx;"><view class="stat-fill" style="width:{{progress.percent}}%"></view></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">🏅 里程碑</view>
+    <view class="milestone {{item.unlocked?'unlocked':''}}" wx:for="{{milestones}}" wx:key="level">
+      <text>{{item.unlocked ? '✅' : '🔒'}} Lv.{{item.level}} {{item.title}}</text>
+      <text class="ms-desc">{{item.description}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">📚 课程列表</view>
+    <view class="course-row" wx:for="{{courses}}" wx:key="id"
+          bindtap="goCourse" data-id="{{item.id}}" data-unlocked="{{item.unlocked}}">
+      <view>
+        <text>{{item.title}}</text>
+        <text class="course-meta">+{{item.reward_exp}}经验 +{{item.reward_coins}}金币</text>
+      </view>
+      <text>{{item.progress.status === 'completed' ? '✅' : item.unlocked ? '▶' : '🔒'}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{recentCompletions.length}}">
+    <view class="card-title">🕐 最近完成</view>
+    <text wx:for="{{recentCompletions}}" wx:key="id" class="recent-item">{{item.course_title}}</text>
+  </view>
+</view>

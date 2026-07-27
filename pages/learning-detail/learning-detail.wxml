@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="card" wx:if="{{course}}">
+    <view class="card-title">{{course.title}}</view>
+    <text class="content">{{course.content}}</text>
+    <view class="tips" wx:if="{{course.tips.length}}">
+      <text class="tips-title">💡 小贴士</text>
+      <text wx:for="{{course.tips}}" wx:key="*this" class="tip-item">· {{item}}</text>
+    </view>
+    <view class="reward-info">完成奖励: 🪙{{course.reward_coins}} ✨{{course.reward_exp}} 🌸+{{course.skill_points}}技能点</view>
+    <button class="btn-primary" wx:if="{{!started}}" bindtap="start">开始学习</button>
+    <button class="btn-primary" wx:if="{{started}}" bindtap="complete">完成学习</button>
+  </view>
+</view>

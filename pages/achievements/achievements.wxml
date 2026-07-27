@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card stats-card">
+    <text>成就进度 {{stats.unlocked}}/{{stats.total}} ({{stats.progress_percent}}%)</text>
+    <view class="stat-bar" style="margin-top:16rpx"><view class="stat-fill" style="width:{{stats.progress_percent}}%"></view></view>
+  </view>
+  <view class="card achievement {{item.unlocked?'unlocked':''}}" wx:for="{{achievements}}" wx:key="id">
+    <view class="flex-row">
+      <text class="ach-icon">{{item.icon_url}}</text>
+      <view>
+        <text class="ach-title">{{item.title}}</text>
+        <text class="ach-desc">{{item.description}}</text>
+      </view>
+    </view>
+    <view class="ach-progress">
+      <text>{{item.unlocked ? '✅ 已解锁' : `进度 ${item.progress}/${item.condition_value}`}}</text>
+      <text class="ach-reward">🪙{{item.reward_coins}} ✨{{item.reward_exp}}</text>
+    </view>
+  </view>
+</view>

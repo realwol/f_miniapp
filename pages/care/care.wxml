@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card char-info" wx:if="{{character}}">
+    <text class="name">{{character.name}} Lv.{{character.level}}</text>
+    <view class="stat-item" wx:for="{{stats}}" wx:key="k">
+      <text>{{item.label}} {{item.val}}</text>
+      <view class="stat-bar"><view class="stat-fill" style="width:{{item.pct}}%"></view></view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title">💝 日常互动</view>
+    <view class="action-grid">
+      <view class="action-btn" wx:for="{{actions}}" wx:key="type" bindtap="doCare" data-type="{{item.type}}">
+        <text class="action-icon">{{item.icon}}</text>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="card" wx:if="{{lastResult}}">
+    <view class="card-title">✨ 互动结果</view>
+    <text>{{lastResult}}</text>
+  </view>
+</view>
