@@ -13,6 +13,7 @@ import { AuthUI, AuthFormResult } from './AuthUI';
 import { CustomizeUI } from './CustomizeUI';
 
 import { loginWithWechat } from '../core/WechatAuth';
+import { ActivityTracker } from '../core/ActivityTracker';
 
 
 
@@ -63,7 +64,7 @@ export class BootController extends Component {
 
 
   async start() {
-
+    ActivityTracker.trackScene('Boot');
     if (await this.tryAutoLogin()) return;
 
     this.authUI?.show();
@@ -225,6 +226,9 @@ export class BootController extends Component {
 
 
   private async enterMain(message: string) {
+
+    ActivityTracker.trackScene('Main');
+    ActivityTracker.flush();
 
     this.animateProgress(1);
 

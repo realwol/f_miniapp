@@ -5,6 +5,8 @@ import {
 } from 'cc';
 import { Theme } from './UITheme';
 import { ApiService } from './ApiService';
+import { ActivityTracker } from './ActivityTracker';
+import { GameStore } from './GameStore';
 
 /** 奇迹暖暖风 UI 构建器 — 纯 Graphics + Label */
 export class UIBuilder {
@@ -875,7 +877,12 @@ export class UIBuilder {
   static makeClickable(node: Node, callback: () => void) {
     if (!node.getComponent(Button)) node.addComponent(Button).transition = Button.Transition.SCALE;
     node.off('click');
-    node.on('click', callback);
+    node.on('click', () => {
+      const panel = GameStore.currentPanel || 'unknown';
+      const target = node.name || 'unnamed';
+      ActivityTracker.trackClick(`${panel}.${target}.click`, { node: target });
+      callback();
+    });
   }
 
   /** 梦幻风输入框 — transparent 为 true 时使用深玻璃底（叠在立绘上可读） */

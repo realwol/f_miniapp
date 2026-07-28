@@ -14,6 +14,7 @@ import { RoomPanel } from '../panels/RoomPanel';
 import { ShopPanel } from '../panels/ShopPanel';
 import { ProfilePanel } from '../panels/ProfilePanel';
 import { AchievementPanel } from '../panels/AchievementPanel';
+import { ActivityTracker } from '../core/ActivityTracker';
 
 const { ccclass } = _decorator;
 
@@ -106,6 +107,7 @@ export class MainController extends Component {
     this.activePanel = panel;
     Object.values(this.panels).forEach((p) => p.hide());
     GameStore.currentPanel = panel;
+    ActivityTracker.trackNavigation(opts?.fromBack ? 'back' : (this.navHistory[this.navHistory.length - 1] || 'none'), panel);
     const p = this.panels[panel];
     if (p) p.show();
 

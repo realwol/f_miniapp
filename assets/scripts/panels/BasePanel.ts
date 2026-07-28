@@ -1,6 +1,7 @@
 import { Node, UITransform, Layers } from 'cc';
 import { UIBuilder } from '../core/UIBuilder';
 import { Theme, PANEL_TITLES } from '../core/UITheme';
+import { ActivityTracker } from '../core/ActivityTracker';
 
 /** 面板基类 — 梦幻养成风统一外壳 */
 export abstract class BasePanel {
@@ -28,6 +29,7 @@ export abstract class BasePanel {
     if (bg) UIBuilder.drawDreamyBg(this.node, 750, 1334);
     UIBuilder.fadeIn(this.node);
     UIBuilder.popIn(this.content);
+    ActivityTracker.trackPage(this.node.name);
     this.onShow();
   }
 

@@ -158,7 +158,7 @@ export class ApiService {
   }
 
   private static isAuthPath(path: string) {
-    return ['/auth/login', '/auth/register', '/auth/logout', '/auth/sms/send'].includes(path);
+    return ['/auth/login', '/auth/register', '/auth/logout', '/auth/sms/send', '/tracking/events'].includes(path);
   }
 
   private static formatError(err: any): string {
@@ -391,5 +391,11 @@ export class ApiService {
   // ── 传感器 ──
   static sensorTrigger(sensor_type: string, sensor_value: number, sensor_key?: string) {
     return this.post<any>('/sensors/trigger', { sensor_type, sensor_value, sensor_key });
+  }
+
+  // ── 客户端埋点 ──
+  static trackEvents(events: object[]) {
+    if (!events.length) return Promise.resolve({ ok: true, count: 0 });
+    return this.post<{ ok: boolean; count: number }>('/tracking/events', { events });
   }
 }
