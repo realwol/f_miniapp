@@ -366,6 +366,17 @@ export class ApiService {
 
   // ── 地图 ──
   static mapEnter(map_id?: number) { return this.post<any>('/map/enter', map_id ? { map_id } : {}); }
+  static scenicList() { return this.get<{ maps: any[] }>('/map/scenic'); }
+  static scenicEnter(map_id: number) { return this.post<any>('/map/scenic/enter', { map_id }); }
+  static scenicCheckLocation(map_id: number, latitude: number, longitude: number) {
+    return this.post<any>('/map/scenic/check_location', { map_id, latitude, longitude });
+  }
+  static scenicCheckBeacon(map_id: number, uuid: string, major?: string, minor?: string, rssi?: number) {
+    return this.post<any>('/map/scenic/check_beacon', { map_id, uuid, major, minor, rssi });
+  }
+  static scenicCompleteTask(map_id: number, task_id: number, score: number, result_data?: object) {
+    return this.post<any>('/map/scenic/complete_task', { map_id, task_id, score, result_data });
+  }
   static mapCurrent() { return this.get<any>('/map/current'); }
   static mapMove(map_id: number, pos_x: number, pos_y: number) {
     return this.post<any>('/map/move', { map_id, pos_x, pos_y });
